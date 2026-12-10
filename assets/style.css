@@ -113,6 +113,7 @@ html, body {
   margin: 0 auto;
   padding: 0 20px;
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 }
 .tab {

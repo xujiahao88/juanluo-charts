@@ -31,7 +31,7 @@
   // 外链数据集：tab 上显示一个入口，点击在新窗口打开外部网址（本机不托管页面）
   var LINK_DATASETS = [
     { id: 'cisa_plate', name: '钢协板材产量', url: 'https://cisa-plate-output.app.workbuddy.host/', asOf: '08-31' },
-    { id: 'mfg_export', name: '制造业出口', url: 'https://manufacturing-export-dashboard.app.workbuddy.host/?sharecode=RIMR2DSR4J', asOf: '2026-10' }
+    { id: 'mfg_export', name: '制造业出口', url: 'https://manufacturing-export-dashboard.app.workbuddy.host/?sharecode=RIMR2DSR4J', asOf: '2026-10', pos: 1 }
   ];
 
   // 横坐标按「1月…12月」显示（每月 1 号一个刻度）的数据集
@@ -802,7 +802,12 @@
       LINK_DATASETS.forEach(function (e) {
         var exists = S.data.datasets.some(function (d) { return d.id === e.id; });
         if (!exists) {
-          S.data.datasets.push({ id: e.id, name: e.name, charts: [], link: e.url, asOf: e.asOf });
+          var entry = { id: e.id, name: e.name, charts: [], link: e.url, asOf: e.asOf };
+          if (typeof e.pos === 'number' && e.pos > 0 && e.pos < S.data.datasets.length) {
+            S.data.datasets.splice(e.pos, 0, entry);   // 指定位置插入（如外链 tab 提前到首位附近）
+          } else {
+            S.data.datasets.push(entry);
+          }
         }
       });
       var ds = (want && datasetById(want).id === want) ? datasetById(want) : S.data.datasets[0];
