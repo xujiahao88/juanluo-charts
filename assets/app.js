@@ -30,7 +30,8 @@
 
   // 外链数据集：tab 上显示一个入口，点击在新窗口打开外部网址（本机不托管页面）
   var LINK_DATASETS = [
-    { id: 'cisa_plate', name: '钢协板材产量', url: 'https://cisa-plate-output.app.workbuddy.host/', asOf: '08-31' }
+    { id: 'cisa_plate', name: '钢协板材产量', url: 'https://cisa-plate-output.app.workbuddy.host/', asOf: '08-31' },
+    { id: 'mfg_export', name: '制造业出口', url: 'https://manufacturing-export-dashboard.app.workbuddy.host/?sharecode=RIMR2DSR4J', asOf: '2026-10' }
   ];
 
   // 横坐标按「1月…12月」显示（每月 1 号一个刻度）的数据集
