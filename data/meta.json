@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:30:37",
+ "updated": "2026-12-20T14:25:56",
  "datasets": [
   {
    "id": "juanluo_luowen",
@@ -53,7 +53,7 @@
    "id": "mill_order",
    "name": "钢厂日接单",
    "charts": 10,
-   "asOf": "2026-12-16"
+   "asOf": "2026-12-18"
   },
   {
    "id": "biaowai",
