@@ -124,7 +124,11 @@
             label: {
               show: true, position: v >= 0 ? 'top' : 'bottom',
               fontSize: 8, color: '#6b7280',
-              formatter: function (p) { return (p.value > 0 ? '+' : '') + p.value; }
+              formatter: function (p) {
+                // 2026-12-24 用户约定：排序柱标签保留整数（不带小数点）
+                var r = Math.round(p.value);
+                return (r > 0 ? '+' : '') + r;
+              }
             }
           };
         })
