@@ -235,6 +235,17 @@ def main():
     log("✅ 全部完成")
     log("   长图: %s" % LONG_IMG)
     log("   总耗时 %.1fs" % (time.time() - _t0))
+    # 2026-12-24 用户约定：更新验证通过后清理小目标备份（不再保留）
+    try:
+        import sys as _sys
+        _sys.path.insert(0, r"C:\Users\Administrator\.workbuddy\skills\_shared")
+        from clean_backups import clean_xiao_mubiao_backups
+        _n = clean_xiao_mubiao_backups()
+        if _n:
+            print(f"   🧹 已清理小目标备份 {_n} 个")
+    except Exception as _e:
+        print(f"   （备份清理跳过：{_e}）")
+
 
 
 if __name__ == "__main__":
