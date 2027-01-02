@@ -1,17 +1,17 @@
 {
- "updated": "2027-01-01T15:31:05",
+ "updated": "2027-01-02T10:24:45",
  "datasets": [
   {
    "id": "juanluo_luowen",
    "name": "螺纹",
    "charts": 40,
-   "asOf": "12-23"
+   "asOf": "12-30"
   },
   {
    "id": "juanluo_rejuan",
    "name": "热卷",
    "charts": 40,
-   "asOf": "12-23"
+   "asOf": "12-30"
   },
   {
    "id": "gangyin_stock",
